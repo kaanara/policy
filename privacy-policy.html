@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Motion Amplifier (com.mma.motionamp)</title>
+  <style>
+    :root {
+      --bg: #070b11;
+      --surface: #0e1522;
+      --surface-alt: #151f31;
+      --border: #263650;
+      --text: #eef3fa;
+      --muted: #9fb0c7;
+      --accent: #38d6f5;
+      --accent-soft: rgba(56, 214, 245, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 214, 245, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .meta {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    h2 {
+      margin-top: 26px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    p, li {
+      font-size: 15px;
+      color: var(--text);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 8px; }
+    .callout {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">PRIVACY POLICY</div>
+      <h1>Motion Amplifier</h1>
+      <p class="meta">
+        Android Package: <code>com.mma.motionamp</code> &bull;
+        Effective Date: December 26, 2026 &bull;
+        Contact: <a href="mailto:kaan.ara@diconium.com">kaan.ara@diconium.com</a>
+      </p>
+    </header>
+
+    <div class="callout">
+      <strong>Summary:</strong> Motion Amplifier processes camera captures, imported videos,
+      FFT frequency spectra, and Eulerian Video Magnification (EVM) renders locally on your device.
+      The developer does not operate user accounts, does not run remote video-processing servers,
+      and does not sell or rent your data.
+    </div>
+
+    <h2>1. Scope &amp; Developer Information</h2>
+    <p>
+      This Privacy Policy applies specifically to the <strong>Motion Amplifier</strong> Android
+      application (package name <code>com.mma.motionamp</code>), developed and maintained as an
+      independent utility. If you have questions about this policy or data handling, contact the
+      developer at <a href="mailto:kaan.ara@diconium.com">kaan.ara@diconium.com</a>.
+    </p>
+
+    <h2>2. Data the App Accesses and How It Is Used</h2>
+    <ul>
+      <li>
+        <strong>Camera &amp; Video Recording (<code>CAMERA</code> permission):</strong>
+        Requested only when you open the Capture tab to record video frames through Android Camera2
+        for motion and vibration amplification. Camera frames are not streamed to developer servers.
+      </li>
+      <li>
+        <strong>User-Selected Videos from Storage / Gallery:</strong>
+        When you import a video using Android's system file or media picker, the app reads only the
+        clip URI you explicitly select in order to extract a Region of Interest (ROI) signal, run
+        spatial FFT analysis, and render an amplified MP4 locally on-device.
+      </li>
+      <li>
+        <strong>Device Hardware &amp; Camera Capability Metadata:</strong>
+        The app reads non-identifying local device specifications (Android API version, device model
+        label, available RAM, display refresh rate, Vulkan GPU availability, and rear camera FPS
+        capabilities) strictly on-device to configure safe resolution/pyramid defaults and stamp optional
+        exported diagnostic charts if you save them.
+      </li>
+      <li>
+        <strong>Media Exports &amp; Storage (<code>WRITE_EXTERNAL_STORAGE</code> on Android 10 / API 29):</strong>
+        Only when you tap Save or Export does the app write amplified MP4 videos, FFT spectrum CSV
+        files, or PNG diagnostic images to your device's shared Movies or Documents folders (via
+        <code>MediaStore</code>, with legacy storage permission declared only up to API 29).
+      </li>
+      <li>
+        <strong>Foreground Processing &amp; Progress Notifications (<code>FOREGROUND_SERVICE</code>,
+        <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code>,
+        <code>POST_NOTIFICATIONS</code>):</strong>
+        Used solely to keep offline WorkManager video rendering running reliably and display local
+        progress notifications on your device.
+      </li>
+    </ul>
+
+    <h2>3. On-Device AI / ML &amp; Third-Party SDK Disclosures</h2>
+    <p>
+      Motion Amplifier includes optional analysis helpers powered by on-device libraries. The
+      developer does not receive your video clips, images, or personal files through these features,
+      but bundled third-party Google libraries operate under Google's terms as described below:
+    </p>
+    <ul>
+      <li>
+        <strong>Google ML Kit Face Detection (<code>com.google.mlkit:face-detection</code>):</strong>
+        Used strictly locally on your device only when you trigger automatic region placement for
+        Pulse (rPPG) or Breathing motion presets (locating forehead/cheek or chest bounds on a
+        single frame). Motion Amplifier does not perform facial recognition, identity verification,
+        or biometric tracking, and does not upload face imagery to developer servers. Google ML Kit's
+        bundled Play Services / Firebase transport component (<code>TransportRuntime</code>) may send
+        minimal anonymized technical diagnostics and aggregated SDK telemetry (such as device model,
+        OS version, and API execution latency/errors) to Google over HTTPS in accordance with the
+        <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
+      </li>
+      <li>
+        <strong>Google ML Kit GenAI Prompt API / Android AICore (<code>com.google.mlkit:genai-prompt</code>):</strong>
+        On supported devices with Google AICore (<code>com.google.android.aicore</code>) and
+        Gemini Nano available, an optional first-frame preview bitmap and summarized FFT frequency metrics
+        can be processed locally by AICore on your device to generate diagnostic notes. Processing
+        with Gemini Nano is subject to Google's
+        <a href="https://developers.google.com/ml-kit/genai-terms" rel="noopener noreferrer">ML Kit GenAI API Additional Terms of Service</a>
+        and the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.
+        On devices without AICore support, diagnostics run 100% locally via deterministic math rules.
+      </li>
+    </ul>
+
+    <div class="callout">
+      <strong>Non-Medical Visualization Notice:</strong> Any contactless pulse (BPM) or breathing-rate
+      readouts displayed by Motion Amplifier are experimental optical motion-visualization estimates
+      for educational and engineering purposes only. Motion Amplifier is not a medical device and must
+      not be used for medical diagnosis, clinical monitoring, or treatment.
+    </div>
+
+    <h2>4. Data Sharing &amp; Transfers</h2>
+    <ul>
+      <li>
+        <strong>No Developer Collection or Sale:</strong> The developer does not collect, sell, lease,
+        or share your videos, images, contacts, or personal identity with advertisers or data brokers.
+      </li>
+      <li>
+        <strong>User-Initiated Sharing:</strong> When you tap <em>Share MP4</em>, Motion Amplifier
+        generates a temporary content URI via Android <code>FileProvider</code> and hands your
+        exported video to the Android system share sheet so you can share it solely with the third-party
+        apps or contacts you select.
+      </li>
+      <li>
+        <strong>Platform SDK Telemetry:</strong> Limited non-content diagnostic logs may be processed
+        by Google Play Services / ML Kit infrastructure as disclosed in Section 3.
+      </li>
+    </ul>
+
+    <h2>5. Data Retention, Security &amp; Your Controls</h2>
+    <p>
+      Because Motion Amplifier stores no personal accounts or video files on developer servers:
+    </p>
+    <ul>
+      <li>
+        Working clips, temporary renders, and cache files remain inside your device's private app
+        storage and are removed if you clear the app's storage/cache in Android Settings or uninstall
+        Motion Amplifier.
+      </li>
+      <li>
+        Files you explicitly saved to your device gallery or Documents folder remain under your control
+        until you delete them using your device's Files or Gallery app.
+      </li>
+      <li>
+        You can revoke Camera or Notification permissions at any time in Android
+        <strong>Settings &rarr; Apps &rarr; Motion Amplifier &rarr; Permissions</strong>.
+      </li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      Motion Amplifier is a general engineering and optical motion-visualization utility not directed
+      to children under 13 (or the minimum age of digital consent in your jurisdiction), and the
+      developer does not knowingly collect personal data from children.
+    </p>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>
+      If future versions of Motion Amplifier introduce new data practices or external services, this
+      Privacy Policy webpage will be updated with a revised effective date prior to or alongside the
+      app update.
+    </p>
+
+    <h2>8. Contact Us</h2>
+    <p>
+      For privacy inquiries, data deletion questions, or Play Store compliance requests regarding
+      <strong>Motion Amplifier (<code>com.mma.motionamp</code>)</strong>, please email:
+      <a href="mailto:kaan.ara@diconium.com">kaan.ara@diconium.com</a>.
+    </p>
+
+    <footer>
+      Motion Amplifier (<code>com.mma.motionamp</code>) &bull; Last updated December 26, 2026
+    </footer>
+  </main>
+</body>
+</html>
